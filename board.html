@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BOARD — Kanban</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <header>
+        <div class="logo">BOARD<span> / kanban</span></div>
+        <nav id="appNav"></nav>
+    </header>
+
+    <div class="container">
+        <div class="board-header">
+            <div class="page-head">
+                <h1 id="boardTitle">Board</h1>
+                <p id="boardDesc"></p>
+            </div>
+        </div>
+
+        <div class="card" style="margin-bottom:1.5rem;">
+            <h2>New Task Card</h2>
+            <form id="newTaskForm">
+                <div class="grid-2">
+                    <div class="input-group">
+                        <label>Title</label>
+                        <input type="text" name="title" required />
+                    </div>
+                    <div class="input-group">
+                        <label>Assign To</label>
+                        <select id="taskAssignee" name="assignee"></select>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Description</label>
+                    <textarea name="description" rows="2"></textarea>
+                </div>
+                <button type="submit" class="btn-sm" style="width:auto;">Add Task</button>
+            </form>
+        </div>
+
+        <div id="kanban" class="kanban"></div>
+    </div>
+
+    <div id="modalOverlay" class="modal-overlay hidden">
+        <div class="modal">
+            <h2>Task Details</h2>
+            <div class="input-group">
+                <label>Title</label>
+                <input type="text" id="modalTitle" />
+            </div>
+            <div class="input-group">
+                <label>Description</label>
+                <textarea id="modalDesc" rows="3"></textarea>
+            </div>
+            <div class="grid-2">
+                <div class="input-group">
+                    <label>Assignee</label>
+                    <select id="modalAssignee"></select>
+                </div>
+                <div class="input-group">
+                    <label>Status</label>
+                    <select id="modalStatus">
+                        <option value="todo">To Do</option>
+                        <option value="in_progress">In Progress</option>
+                        <option value="done">Done</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button type="button" id="saveTaskBtn">Save</button>
+                <button type="button" id="deleteTaskBtn" class="danger outline">Delete</button>
+                <button type="button" id="closeModal" class="outline">Close</button>
+            </div>
+
+            <div class="comments-section">
+                <h3 style="font-family:var(--mono);font-size:0.75rem;text-transform:uppercase;margin-bottom:0.75rem;">Comments</h3>
+                <div id="commentsList"></div>
+                <form id="commentForm" style="margin-top:0.75rem;">
+                    <div class="input-group">
+                        <label>Add comment</label>
+                        <input type="text" id="commentInput" required placeholder="Write a message..." />
+                    </div>
+                    <button type="submit" class="btn-sm outline" style="width:auto;">Post</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <span class="live-dot" style="position:fixed;bottom:1rem;left:1rem;z-index:50;"></span>
+    <span style="position:fixed;bottom:1rem;left:2rem;font-family:var(--mono);font-size:0.65rem;color:var(--grey-500);z-index:50;">LIVE</span>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/nav.js"></script>
+    <script src="js/board.js"></script>
+</body>
+</html>

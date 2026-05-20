@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BOARD — Settings</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <header>
+        <div class="logo">BOARD<span> / settings</span></div>
+        <nav id="appNav"></nav>
+    </header>
+
+    <div class="container">
+        <div class="page-head">
+            <h1>Account Settings</h1>
+            <p>Manage your profile and preferences</p>
+        </div>
+
+        <div id="alert" class="alert hidden"></div>
+
+        <div class="card">
+            <h2>Profile</h2>
+            <form id="profileForm">
+                <div class="input-group">
+                    <label>Username</label>
+                    <input type="text" id="username" name="username" required />
+                </div>
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" id="email" name="email" required />
+                </div>
+                <button type="submit">Save profile</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>Change password</h2>
+            <form id="passwordForm">
+                <div class="input-group">
+                    <label>New password</label>
+                    <input type="password" name="password" minlength="6" placeholder="Leave blank to skip" />
+                </div>
+                <button type="submit" class="outline">Update password</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>Quick links</h2>
+            <p style="color:var(--grey-400);font-size:0.9rem;margin-bottom:1rem;">Jump to other sections</p>
+            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+                <a href="dashboard.html" class="nav-btn">Projects</a>
+                <a href="activity.html" class="nav-btn">Activity</a>
+                <a href="notifications.html" class="nav-btn">Alerts</a>
+                <a href="reports.html" class="nav-btn">Reports</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/nav.js"></script>
+    <script src="js/settings.js"></script>
+</body>
+</html>

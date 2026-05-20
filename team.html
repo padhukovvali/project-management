@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BOARD — Team</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <header>
+        <div class="logo">BOARD<span> / team</span></div>
+        <nav id="appNav"></nav>
+    </header>
+
+    <div class="container">
+        <div class="page-head">
+            <h1>Team Management</h1>
+            <p>View members and invite collaborators to a project</p>
+        </div>
+
+        <div class="filter-bar">
+            <select id="projectSelect">
+                <option value="">Select a project...</option>
+            </select>
+        </div>
+
+        <div class="card hidden" id="teamCard">
+            <h2 id="teamProjectName">Members</h2>
+            <div id="memberList"></div>
+            <form id="addMemberForm" style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--border);">
+                <h3 style="font-family:var(--mono);font-size:0.75rem;text-transform:uppercase;margin-bottom:0.75rem;">Invite member</h3>
+                <div class="input-group">
+                    <label>Add by user</label>
+                    <select id="newMemberSelect"></select>
+                </div>
+                <button type="submit" class="btn-sm" style="width:auto;">Add to project</button>
+            </form>
+        </div>
+
+        <p id="teamPlaceholder" class="empty">Select a project to manage the team.</p>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/nav.js"></script>
+    <script src="js/team.js"></script>
+</body>
+</html>

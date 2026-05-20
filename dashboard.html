@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BOARD — Projects</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <header>
+        <div class="logo">BOARD<span> / projects</span></div>
+        <nav id="appNav"></nav>
+    </header>
+
+    <div class="container">
+        <div class="page-head">
+            <h1>Your Projects</h1>
+            <p>Group workspaces — click a project to open the board</p>
+        </div>
+
+        <div id="projectGrid" class="project-grid"></div>
+
+        <div class="card" style="margin-top:2rem;">
+            <h2>Create Group Project</h2>
+            <form id="createProjectForm">
+                <div class="input-group">
+                    <label>Project Name</label>
+                    <input type="text" name="name" required placeholder="e.g. Website Redesign" />
+                </div>
+                <div class="input-group">
+                    <label>Description</label>
+                    <textarea name="description" rows="2" placeholder="What is this project about?"></textarea>
+                </div>
+                <div class="input-group">
+                    <label>Invite Members (hold Cmd/Ctrl for multiple)</label>
+                    <select id="memberSelect" name="members" multiple size="4"></select>
+                </div>
+                <button type="submit">Create Project</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/nav.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

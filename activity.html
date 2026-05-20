@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BOARD — Activity</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <header>
+        <div class="logo">BOARD<span> / activity</span></div>
+        <nav id="appNav"></nav>
+    </header>
+
+    <div class="container">
+        <div class="page-head">
+            <h1>Activity Feed</h1>
+            <p>Everything happening across your workspaces</p>
+        </div>
+
+        <div class="filter-bar">
+            <select id="projectFilter">
+                <option value="">All projects</option>
+            </select>
+        </div>
+
+        <div class="card">
+            <ul class="timeline" id="activityList">
+                <li class="empty">Loading...</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/nav.js"></script>
+    <script src="js/activity.js"></script>
+</body>
+</html>
